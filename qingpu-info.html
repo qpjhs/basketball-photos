@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青埔國中籃球隊｜比賽資訊</title>
+<style>
+:root{
+  --bg:#061329;
+  --panel:#0c2345;
+  --blue:#087cff;
+  --cyan:#36c9ff;
+  --text:#f3f8ff;
+  --muted:#a9c2df;
+  --line:#2865a5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#123c72,var(--bg) 65%);
+  color:var(--text);
+  font-family:Arial,"Microsoft JhengHei",sans-serif;
+}
+header{
+  padding:24px 5%;
+  background:linear-gradient(110deg,#06142d,#0755a5,#06142d);
+  border-bottom:3px solid var(--cyan);
+}
+.brand{display:flex;align-items:center;gap:15px}
+.ball{font-size:48px}
+.brand h1{margin:0;font-size:clamp(21px,4vw,36px)}
+.brand p{margin:6px 0 0;color:#b9ddff;letter-spacing:3px}
+nav{
+  display:flex;gap:9px;padding:14px 4%;
+  overflow-x:auto;background:#081b35;
+  position:sticky;top:0;z-index:10;
+  border-bottom:1px solid var(--line);
+}
+nav button{
+  flex:none;padding:12px 19px;border-radius:10px;
+  border:1px solid #397bb9;background:#102c50;
+  color:white;font-size:15px;font-weight:bold;cursor:pointer;
+}
+nav button.active,nav button:hover{
+  background:linear-gradient(120deg,#087cff,#16baff);
+  box-shadow:0 0 15px #078bff88;
+}
+main{max-width:1500px;margin:auto;padding:22px 3%}
+.panel{
+  background:linear-gradient(145deg,#10305a,#071a34);
+  border:1px solid #3287ce;border-radius:15px;
+  padding:20px;margin-bottom:18px;
+  box-shadow:0 5px 20px #0005;
+}
+.panel h2{margin:0 0 17px;font-size:21px}
+.hero{
+  display:grid;grid-template-columns:1fr 2fr;
+  align-items:center;gap:20px;
+  background:linear-gradient(110deg,#07366e,#09234b);
+}
+.next-date{
+  text-align:center;background:#071b37;
+  border:1px solid var(--cyan);border-radius:12px;
+  padding:20px;font-size:24px;font-weight:bold;
+}
+.match{
+  display:flex;align-items:center;justify-content:space-around;
+  gap:10px;text-align:center;
+}
+.team{flex:1;font-size:21px;font-weight:bold}
+.team .logo{font-size:48px;display:block}
+.vs{font-size:32px;color:#ffcf54;font-weight:900}
+.score{font-size:clamp(30px,5vw,48px);font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.result-card{
+  background:#071b35;border:1px solid #4386bb;
+  border-radius:12px;padding:16px;text-align:center;
+}
+.result-card h3{font-size:16px;margin:0 0 12px}
+.result-card .score{margin:12px 0}
+.tag{
+  display:inline-block;background:#df302f;
+  border-radius:20px;padding:4px 12px;font-size:12px;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px 12px;text-align:center;border-bottom:1px solid #31577d}
+th{background:#0b579b;color:#fff}
+td{color:#e2efff}
+tr:hover{background:#17385e}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{
+  text-align:center;padding:18px 8px;
+  background:#09284c;border:1px solid #3388c8;border-radius:12px;
+}
+.stat strong{display:block;font-size:32px;color:#45caff}
+.stat span{color:var(--muted)}
+.notice{
+  padding:13px;margin:10px 0;
+  border-left:4px solid var(--cyan);
+  background:#102b4c;border-radius:5px;
+}
+.section{display:none}
+.section.active{display:block}
+.empty{color:var(--muted);text-align:center;padding:28px}
+footer{text-align:center;color:#8caac9;padding:25px}
+button:focus-visible{outline:2px solid white}
+@media(max-width:800px){
+  .grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .brand p{letter-spacing:1px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="ball">🏀</div>
+    <div>
+      <h1>青埔國中籃球隊 比賽資訊</h1>
+      <p>QINGPU JUNIOR HIGH BASKETBALL</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">🏠 比賽總覽</button>
+  <button onclick="showPage('schedule',this)">📅 賽程表</button>
+  <button onclick="showPage('results',this)">🏆 比賽結果</button>
+  <button onclick="showPage('stats',this)">📊 攻守數據</button>
+  <button onclick="showPage('media',this)">🖼 相簿影音</button>
+  <button onclick="showPage('players',this)">👥 球隊名單</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+  <div class="panel hero">
+    <div>
+      <h2>📅 下一場比賽</h2>
+      <div class="next-date" id="nextDate">資料載入中</div>
+    </div>
+    <div class="match" id="nextMatch">
+      <div class="empty">正在讀取賽程...</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🏆 最新比賽結果</h2>
+    <div class="grid" id="latestResults">
+      <div class="empty">資料載入中...</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>📅 近期賽程</h2>
+      <div id="recentSchedule"></div>
+    </div>
+    <div class="panel">
+      <h2>📢 球隊公告</h2>
+      <div id="homeNotices"></div>
+    </div>
+    <div class="panel">
+      <h2>📊 本季戰績</h2>
+      <div class="stats" id="seasonStats">
+        <div class="stat"><strong>0</strong><span>出賽場數</span></div>
+        <div class="stat"><strong>0</strong><span>勝場</span></div>
+        <div class="stat"><strong>0</strong><span>敗場</span></div>
+        <div class="stat"><strong>--</strong><span>勝率</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="section">
+  <div class="panel">
+    <h2>📅 完整賽程</h2>
+    <div class="table-wrap" id="scheduleTable"></div>
+  </div>
+</section>
+
+<section id="results" class="section">
+  <div class="panel">
+    <h2>🏆 比賽結果</h2>
+    <div class="grid" id="allResults"></div>
+  </div>
+</section>
+
+<section id="stats" class="section">
+  <div class="panel">
+    <h2>📊 球員攻守數據</h2>
+    <div class="table-wrap" id="statsTable"></div>
+  </div>
+</section>
+
+<section id="media" class="section">
+  <div class="panel">
+    <h2>🖼 比賽相簿與影音</h2>
+    <p>青埔國中籃球隊比賽照片與精彩影片。</p>
+    <a href="basketball-photo-marquee.html" style="color:#55caff">
+      前往球隊照片專區 →
+    </a>
+    <p class="empty">影音專區將於後續整合。</p>
+  </div>
+</section>
+
+<section id="players" class="section">
+  <div class="panel">
+    <h2>👥 球隊名單</h2>
+    <div class="table-wrap" id="playersTable"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  青埔國中籃球隊 © QINGPU JHS BASKETBALL
+  <br><span id="updateTime">資料更新中...</span>
+</footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwMG4IyYzxyoZkbwn5Kq1ZFrYMy_TYFWIvl6yI5BlSgNfKu7kdD7SPjc-dOsJWQM4uT/exec&quot;;
+
+let db = {
+  schedule:[], scores:[], statistics:[],
+  players:[], announcements:[]
+};
+
+function showPage(id,button){
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+
+function value(row,key){
+  return row[key] ?? '';
+}
+
+function dateText(v){
+  if(!v) return '日期未定';
+  const d=new Date(v);
+  if(isNaN(d)) return String(v);
+  return new Intl.DateTimeFormat('zh-TW',{
+    timeZone:'Asia/Taipei',
+    year:'numeric',month:'2-digit',day:'2-digit'
+  }).format(d);
+}
+
+function timeText(v){
+  if(!v) return '時間未定';
+  const d=new Date(v);
+  if(isNaN(d)) return String(v);
+  return new Intl.DateTimeFormat('zh-TW',{
+    timeZone:'Asia/Taipei',
+    hour:'2-digit',minute:'2-digit',hour12:false
+  }).format(d);
+}
+
+function statusText(v){
+  const s=String(v||'').toUpperCase();
+  if(s==='FINAL') return 'FINAL';
+  if(s==='LIVE') return 'LIVE';
+  if(s==='SCHEDULED') return '未開賽';
+  return v||'未設定';
+}
+
+function getScore(id){
+  return db.scores.find(x=>String(value(x,'比賽編號'))===String(id));
+}
+
+function teamName(row,key){
+  return value(row,key)||'待公布';
+}
+
+function renderSchedule(){
+  const rows=db.schedule;
+  const html=`
+  <table>
+  <thead><tr>
+  <th>日期</th><th>時間</th><th>賽事</th>
+  <th>組別</th><th>主隊</th><th>客隊</th>
+  <th>地點</th><th>狀態</th>
+  </tr></thead><tbody>
+  ${rows.map(r=>`
+  <tr>
+  <td>${dateText(value(r,'比賽日期'))}</td>
+  <td>${timeText(value(r,'比賽時間'))}</td>
+  <td>${teamName(r,'賽事名稱')}</td>
+  <td>${teamName(r,'組別')}</td>
+  <td>${teamName(r,'主隊')}</td>
+  <td>${teamName(r,'客隊')}</td>
+  <td>${teamName(r,'比賽地點')}</td>
+  <td>${statusText(value(r,'比賽狀態'))}</td>
+  </tr>`).join('')}
+  </tbody></table>`;
+  document.getElementById('scheduleTable').innerHTML=
+    rows.length?html:'<div class="empty">目前沒有賽程資料</div>';
+
+  const sorted=[...rows].sort((a,b)=>
+    new Date(value(a,'比賽日期'))-new Date(value(b,'比賽日期'))
+  );
+  const upcoming=sorted.find(r=>{
+    const s=String(value(r,'比賽狀態')).toUpperCase();
+    return s!=='FINAL';
+  });
+
+  const recent=sorted.slice(0,5);
+  document.getElementById('recentSchedule').innerHTML=
+    recent.length?recent.map(r=>`
+    <div class="notice">
+    ${dateText(value(r,'比賽日期'))}　
+    ${timeText(value(r,'比賽時間'))}<br>
+    ${teamName(r,'主隊')} vs ${teamName(r,'客隊')}
+    </div>`).join(''):'<div class="empty">尚無賽程</div>';
+
+  if(upcoming){
+    document.getElementById('nextDate').innerHTML=
+      dateText(value(upcoming,'比賽日期'))+'<br>'+timeText(value(upcoming,'比賽時間'));
+    document.getElementById('nextMatch').innerHTML=`
+      <div class="team"><span class="logo">🐺</span>${teamName(upcoming,'主隊')}</div>
+      <div class="vs">VS</div>
+      <div class="team"><span class="logo">🏀</span>${teamName(upcoming,'客隊')}</div>`;
+  }else{
+    document.getElementById('nextDate').textContent='暫無賽程';
+    document.getElementById('nextMatch').innerHTML='<div class="empty">尚無下一場比賽</div>';
+  }
+}
+
+function renderResults(){
+  const finalRows=db.schedule.filter(r=>{
+    const s=String(value(r,'比賽狀態')).toUpperCase();
+    return s==='FINAL';
+  });
+
+  const html=finalRows.map(r=>{
+    const score=getScore(value(r,'比賽編號'))||{};
+    return `
+    <div class="result-card">
+      <h3>${teamName(r,'賽事名稱')}</h3>
+      <span class="tag">FINAL</span>
+      <div class="match">
+        <div class="team">${teamName(r,'主隊')}</div>
+        <div class="score">${value(score,'主隊分數')||0} - ${value(score,'客隊分數')||0}</div>
+        <div class="team">${teamName(r,'客隊')}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('allResults').innerHTML=
+    html||'<div class="empty">目前尚無已完成比賽</div>';
+  document.getElementById('latestResults').innerHTML=
+    html?finalRows.slice(-3).reverse().map(r=>{
+      const score=getScore(value(r,'比賽編號'))||{};
+      return `<div class="result-card">
+      <h3>${teamName(r,'賽事名稱')}</h3>
+      <span class="tag">FINAL</span>
+      <div class="score">${value(score,'主隊分數')||0} - ${value(score,'客隊分數')||0}</div>
+      ${teamName(r,'主隊')}　vs　${teamName(r,'客隊')}
+      </div>`;
+    }).join(''):'<div class="empty">尚無比賽結果</div>';
+
+  const played=finalRows.length;
+  let wins=0,losses=0;
+  finalRows.forEach(r=>{
+    const s=getScore(value(r,'比賽編號'))||{};
+    const a=Number(value(s,'主隊分數'));
+    const b=Number(value(s,'客隊分數'));
+    if(!Number.isFinite(a)||!Number.isFinite(b)) return;
+    const isQingpu=String(value(r,'主隊')+value(r,'客隊')).includes('青埔');
+    const win=isQingpu?(value(r,'主隊')&&a>b):(b>a);
+    if(a===b)return;
+    if(win)wins++;else losses++;
+  });
+  const percent=(wins+losses)?Math.round(wins/(wins+losses)*100)+'%':'--';
+  document.getElementById('seasonStats').innerHTML=`
+    <div class="stat"><strong>${played}</strong><span>完賽場數</span></div>
+    <div class="stat"><strong>${wins}</strong><span>勝場</span></div>
+    <div class="stat"><strong>${losses}</strong><span>敗場</span></div>
+    <div class="stat"><strong>${percent}</strong><span>勝率</span></div>`;
+}
+
+function renderTable(target,rows,fields){
+  const html=`
+  <table><thead><tr>${fields.map(f=>`<th>${f}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(r=>`<tr>${fields.map(f=>`<td>${value(r,f)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  document.getElementById(target).innerHTML=
+    rows.length?html:'<div class="empty">目前尚無資料</div>';
+}
+
+function renderNotices(){
+  const html=db.announcements.map(r=>`
+  <div class="notice">
+    <strong>${value(r,'公告標題')||'球隊公告'}</strong><br>
+    ${value(r,'公告內容')||''}
+  </div>`).join('');
+  document.getElementById('homeNotices').innerHTML=
+    html||'<div class="empty">目前沒有公告</div>';
+}
+
+async function loadData(){
+  try{
+    document.getElementById('updateTime').textContent='正在連接資料庫...';
+    const response=await fetch(API_URL);
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const data=await response.json();
+    if(!data.success) throw new Error(data.message||'資料讀取失敗');
+
+    db=data;
+    renderSchedule();
+    renderResults();
+    renderNotices();
+
+    renderTable('statsTable',db.statistics,[
+      '球員姓名','球員背號','出場時間','得分',
+      '二分球命中','三分球命中','罰球命中',
+      '籃板','助攻','抄截','阻攻','失誤','犯規'
+    ]);
+    renderTable('playersTable',db.players,[
+      '球員背號','球員姓名','年級','位置','身高','體重'
+    ]);
+
+    document.getElementById('updateTime').textContent=
+      '資料同步成功｜更新時間：'+new Date().toLocaleString('zh-TW');
+  }catch(error){
+    console.error(error);
+    document.getElementById('updateTime').textContent=
+      '資料連線失敗：'+error.message;
+    document.getElementById('nextMatch').innerHTML=
+      '<div class="empty">無法讀取資料，請確認 API 部署網址及權限。</div>';
+  }
+}
+
+loadData();
+setInterval(loadData,60000);
+</script>
+</body>
+</html>
