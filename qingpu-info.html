@@ -327,7 +327,7 @@ function renderSchedule(){
     document.getElementById('nextDate').innerHTML=
       dateText(value(upcoming,'比賽日期'))+'<br>'+timeText(value(upcoming,'比賽時間'));
     document.getElementById('nextMatch').innerHTML=`
-      <div class="team"><span class="logo">🐺</span>${teamName(upcoming,'主隊')}</div>
+      <div class="team"><span class="logo">${String(teamName(upcoming,'主隊')).includes('青埔') ? '<img src="qingpu-logo.png" style="width:65px;height:65px;object-fit:contain;">' : '🔥'}</span>${teamName(upcoming,'主隊')}</div>
       <div class="vs">VS</div>
       <div class="team"><span class="logo">🏀</span>${teamName(upcoming,'客隊')}</div>`;
   }else{
